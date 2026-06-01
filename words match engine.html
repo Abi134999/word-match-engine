@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Word Match Engine</title>
+
+  <style>
+
+    body{
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1{
+      margin-bottom: 30px;
+    }
+
+    /* Words Style */
+    .word{
+      display: inline-block;
+      background: black;
+      color: white;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 5px;
+      font-size: 18px;
+    }
+
+    /* Input Box */
+    textarea{
+      width: 350px;
+      height: 100px;
+      margin-top: 30px;
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 5px;
+    }
+
+    /* Score */
+    h2{
+      margin-top: 20px;
+      color: green;
+      transition: 0.3s;
+    }
+
+    /* Match Text */
+    #message{
+      font-size: 20px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Percentage */
+    #percent{
+      margin-top: 10px;
+      color: blue;
+      font-size: 20px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<h1>Word Match Engine</h1>
+
+<!-- Words -->
+
+<div class="word">Apple</div>
+<div class="word">Banana</div>
+<div class="word">Mango</div>
+<div class="word">Orange</div>
+<div class="word">Tiger</div>
+<div class="word">Lion</div>
+<div class="word">Cat</div>
+<div class="word">Dog</div>
+
+<br>
+
+<!-- Input -->
+
+<textarea
+id="box"
+placeholder="Type here...">
+</textarea>
+
+<!-- Score -->
+
+<h2 id="result">Score : 0</h2>
+
+<!-- Match Message -->
+
+<div id="message"></div>
+
+<!-- Percentage -->
+
+<div id="percent"></div>
+
+<script>
+
+  // All words
+  let words =
+  "Apple Banana Mango Orange Tiger Lion Cat Dog";
+
+  // Elements
+  let box = document.getElementById("box");
+
+  let result =
+  document.getElementById("result");
+
+  let message =
+  document.getElementById("message");
+
+  let percent =
+  document.getElementById("percent");
+
+  // Input Event
+  box.addEventListener("input", function(){
+
+    // User text
+    let text = box.value;
+
+    // Score start
+    let score = 0;
+
+    // Total letters
+    let totalLetters = 0;
+
+    // Check every letter
+    for(let i = 0; i < text.length; i++){
+
+      // Current letter
+      let letter = text[i];
+
+      // Ignore space
+      if(letter == " "){
+        continue;
+      }
+
+      // Count letters
+      totalLetters++;
+
+      // Match check
+      if(words.includes(letter)){
+
+        // Score increase
+        score++;
+
+      }
+
+    }
+
+    // Show score
+    result.innerText =
+    "Score : " + score;
+
+    // Visual Feedback
+    if(score > 0){
+
+      message.innerText =
+      "✅ Match Found";
+
+      message.style.color = "green";
+
+    }
+    else{
+
+      message.innerText =
+      "❌ No Match";
+
+      message.style.color = "red";
+
+    }
+
+    // Percentage
+    let percentage = 0;
+
+    if(totalLetters > 0){
+
+      percentage =
+      (score / totalLetters) * 100;
+
+    }
+
+    // Show percentage
+    percent.innerText =
+    "Match Percentage : " +
+    percentage.toFixed(0) + "%";
+
+    // Animation Effect
+    result.style.transform =
+    "scale(1.3)";
+
+    setTimeout(function(){
+
+      result.style.transform =
+      "scale(1)";
+
+    },200);
+
+  });
+
+</script>
+
+</body>
+
+</html>
